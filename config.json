@@ -1,0 +1,42 @@
+{
+  "topic": "✨ 本週財運與豐盛能量指引 ✨",
+  "subtitle": "請深呼吸三次，在心中默念主題，憑直覺點選一張呆毛雞塔羅牌",
+  "expiresAt": "2026-12-12T18:18",
+  "cardBaseUrl": "https://raw.githubusercontent.com/shigeki321-afk/daimao-tarot/main/daimao_tarot_webp/",
+  "githubOwner": "shigeki321-afk",
+  "githubRepo": "daimao-tarot",
+  "githubBranch": "main",
+  "allowPeekOthers": false,
+  "passwordSalt": "daimao_chick_tarot_salt_2026",
+  "passwordHash": "917babbbd0a1034a62f96a2c56291a679fd9bd779f4fbe84a1ecb07486b10b73",
+  "updatedAt": "2026-12-12T10:15:24.348Z",
+  "slots": [
+    {
+      "optionLabel": "選項 I（左）",
+      "shortLabel": "選項 I",
+      "cardId": "pentacles_12",
+      "isReversed": false,
+      "customImage": "",
+      "readingText": "選到第一組牌的你，本週財運就像坐在玫瑰花園裡的星幣皇后一樣溫潤又踏實！\n\n過去一段時間你默默耕耘的專案、副業或理財規劃，這週開始會看見穩定的回饋。這並不是那種大起大落的偏財，而是「把生活照顧好、把專業做好」自然吸引來的豐盛能量。本週非常適合整理帳目、盤點手邊資源，或是投資在能提升生活品質與工作效率的好物上。",
+      "chickTip": "先把自己照顧得舒舒服服，好運與金幣就會像小兔子一樣乖乖跳到你身邊喔！"
+    },
+    {
+      "optionLabel": "選項 II（中）",
+      "shortLabel": "選項 II",
+      "cardId": "m13",
+      "isReversed": true,
+      "customImage": "",
+      "readingText": "選到第二組牌的你，恭喜！本週你的財運正迎來一個令人驚喜的「順風轉折點」！\n\n原本卡住的款項、等待回覆的合作邀約，或是遲遲沒有動靜的財務計畫，這週有機會突然啟動並朝有利於你的方向轉動。也可能會透過朋友介紹、社群交流獲得意想不到的賺錢靈感或小額偏財（例如抽獎、優惠回饋）。記得保持彈性，機會敲門時勇敢接住！",
+      "chickTip": "幸運的輪子已經開始轉動啦，這週出門或滑手機時多留意新訊息，別錯過好康契機！"
+    },
+    {
+      "optionLabel": "選項 III（右）",
+      "shortLabel": "選項 III",
+      "cardId": "pentacles_10",
+      "isReversed": true,
+      "customImage": "",
+      "readingText": "選到第三組牌的你，本週的財運關鍵字是「先踩煞車、看清細節」。\n\n星幣侍者逆位提醒你，這週在花錢或做財務決定時容易因為一時興起、滑手機被廣告燒到，或是還沒研究清楚規則就急著投入，導致荷包出現不必要的小破口。另外，如果你正在構思新的賺錢點子，目前還在「打草稿」階段，先把基礎功課做足，下個月再正式出手會更穩當！",
+      "chickTip": "結帳前先讓呆毛雞幫你把購物車放涼 24 小時，省下來的錢會變成更棒的寶藏！"
+    }
+  ]
+}
