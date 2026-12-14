@@ -1,7 +1,7 @@
 {
   "topic": "✨ 12/15當日財運指引 ✨",
   "subtitle": "請深呼吸三次，在心中默念主題，憑直覺點選一張呆毛雞塔羅牌",
-  "startsAt": "2026-12-15T08:00",
+  "startsAt": "2026-12-14T06:14",
   "expiresAt": "2026-12-15T23:59",
   "cardBaseUrl": "https://raw.githubusercontent.com/shigeki321-afk/daimao-tarot/main/daimao_tarot_webp/",
   "githubOwner": "shigeki321-afk",
@@ -10,7 +10,7 @@
   "allowPeekOthers": false,
   "passwordSalt": "daimao_chick_tarot_salt_2026",
   "passwordHash": "917babbbd0a1034a62f96a2c56291a679fd9bd779f4fbe84a1ecb07486b10b73",
-  "updatedAt": "2026-12-14T10:12:24.679Z",
+  "updatedAt": "2026-12-14T10:13:12.615Z",
   "slots": [
     {
       "optionLabel": "選項 I（左）",
