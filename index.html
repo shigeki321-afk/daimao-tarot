@@ -301,12 +301,16 @@
           </svg>
         </div>
 
-        <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-[#4A3222] tracking-wide">
+        <h2 id="closed-stage-title" class="font-serif-tc text-xl sm:text-2xl font-bold text-[#4A3222] tracking-wide">
           呆毛雞還沒占卜喔～請大家稍候
         </h2>
-        <p class="text-xs sm:text-sm text-[#7A5C46] leading-relaxed">
+        <p id="closed-stage-desc" class="text-xs sm:text-sm text-[#7A5C46] leading-relaxed">
           本期的大眾占卜時間已經結束囉！呆毛雞正在重新洗牌、淨化水晶與準備下一期的新指引，敬請鎖定 FB 貼文通知 🐥✨
         </p>
+        <div id="closed-stage-time-pill" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FBE48F]/50 border border-[#D4AF37] text-xs font-bold text-[#4A3222]">
+          <span>⏰</span>
+          <span id="closed-stage-time-text">預計開張時間</span>
+        </div>
       </div>
     </section>
 
@@ -474,86 +478,121 @@
     class="fixed top-0 right-0 h-full w-full max-w-xl bg-[#FDF7EC] text-[#4A3222] z-50 shadow-2xl border-l-2 border-[#D4AF37] transform translate-x-full transition-transform duration-300 flex flex-col"
   >
     <!-- 抽屜標題列 -->
-    <div class="px-5 py-4 bg-[#152238] text-[#FDF7EC] flex items-center justify-between border-b border-[#D4AF37]/50 shrink-0">
-      <div>
-        <h2 class="font-serif-tc text-lg font-bold text-[#FBE48F] flex items-center gap-2">
-          <span>⚙️</span>
-          <span>占卜師出題編輯後台</span>
-        </h2>
-        <p class="text-xs text-[#A9BFD1] mt-0.5">預先設定本期 FB 貼文主題、三張牌與解析文案</p>
+    <div class="p-4 sm:p-5 bg-white border-b border-[#4A3222]/15 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">🐥</span>
+        <div>
+          <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#4A3222]">呆毛雞占卜師出題編輯後台</h2>
+          <p class="text-[11px] text-[#7A5C46]">設定本期題目、預約開張時間、有效期限與三組解析</p>
+        </div>
       </div>
-      <button
-        id="close-editor-btn"
-        type="button"
-        class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#FDF7EC] transition cursor-pointer"
-        aria-label="關閉設定視窗"
-      >
-        ✕
-      </button>
+      <button id="close-editor-btn" type="button" class="p-2 rounded-xl hover:bg-[#4A3222]/10 text-[#7A5C46] font-bold cursor-pointer">✕</button>
     </div>
 
-    <!-- 抽屜表單內容（可捲動） -->
-    <div class="p-5 overflow-y-auto custom-scroll flex-1 space-y-6">
-      <!-- 主題設定 -->
-      <div class="bg-white/80 rounded-2xl p-4 border border-[#4A3222]/15 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#7A4E2D]">Step 1・設定本期貼文主題與圖庫路徑</div>
+    <!-- 抽屜可捲動表單內容 -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-5 space-y-5">
+      <!-- Step 1・主題、預約排程與圖庫設定 -->
+      <div class="bg-white/80 rounded-2xl p-4 border border-[#4A3222]/15 space-y-3.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#7A4E2D]">Step 1・主題、預約開張與生命週期</div>
+
         <div>
-          <label for="edit-topic" class="block text-xs font-bold mb-1">占卜主題標題</label>
+          <label for="edit-topic" class="block text-xs font-bold text-[#4A3222] mb-1">占卜主題標題</label>
           <input
             id="edit-topic"
             type="text"
-            class="w-full px-3.5 py-2 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-sm font-bold focus:outline-none focus:border-[#D4AF37]"
-          />
-        </div>
-        <div>
-          <label for="edit-subtitle" class="block text-xs font-bold mb-1">引導副標題</label>
-          <input
-            id="edit-subtitle"
-            type="text"
-            class="w-full px-3.5 py-2 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-sm focus:outline-none focus:border-[#D4AF37]"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#D4AF37]"
           />
         </div>
 
-        <!-- 占卜生命週期（有效截止時間）設定 -->
-        <div class="pt-2 border-t border-[#4A3222]/10 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="edit-expires-at" class="block text-xs font-bold text-[#4A3222]">
-              ⏳ 占卜生命週期（截止日期與時間）
-            </label>
-            <span id="lifecycle-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#7E9A76]/20 text-[#3E6B38]">
-              進行中
-            </span>
+        <div>
+          <label for="edit-subtitle" class="block text-xs font-bold text-[#4A3222] mb-1">引導副標題</label>
+          <input
+            id="edit-subtitle"
+            type="text"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-xs sm:text-sm focus:outline-none focus:border-[#D4AF37]"
+          />
+        </div>
+
+        <!-- 占卜生命週期（預約開張與截止時間）設定 -->
+        <div class="pt-2 border-t border-[#4A3222]/10 space-y-3">
+          <!-- 預約開張時間 -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="edit-starts-at" class="block text-xs font-bold text-[#4A3222]">
+                ⏰ 預約開張時間（選填・時間未到前先保密）
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="edit-starts-at"
+                type="datetime-local"
+                class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-xs font-bold focus:outline-none focus:border-[#D4AF37]"
+              />
+              <button
+                type="button"
+                data-preset-start="tomorrow-noon"
+                class="preset-start-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
+              >
+                明天 12:00
+              </button>
+              <button
+                type="button"
+                data-preset-start="tomorrow-night"
+                class="preset-start-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
+              >
+                明天 20:00
+              </button>
+              <button
+                id="clear-starts-btn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-[#7E9A76]/25 hover:bg-[#7E9A76]/40 text-[#3E6B38] text-xs font-bold cursor-pointer"
+              >
+                立即開張
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input
-              id="edit-expires-at"
-              type="datetime-local"
-              class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-xs font-bold focus:outline-none focus:border-[#D4AF37]"
-            />
-            <button
-              type="button"
-              data-extend-days="7"
-              class="extend-life-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
-            >
-              +7 天
-            </button>
-            <button
-              type="button"
-              data-extend-days="3"
-              class="extend-life-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
-            >
-              +3 天
-            </button>
-            <button
-              id="clear-expires-btn"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-[#F4A69E]/30 hover:bg-[#F4A69E]/50 text-[#7D2E27] text-xs font-bold cursor-pointer"
-            >
-              不限時
-            </button>
+
+          <!-- 截止日期與時間 -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="edit-expires-at" class="block text-xs font-bold text-[#4A3222]">
+                ⏳ 占卜截止時間（生命週期結束）
+              </label>
+              <span id="lifecycle-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#7E9A76]/20 text-[#3E6B38]">
+                進行中
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="edit-expires-at"
+                type="datetime-local"
+                class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-[#FDF7EC] border border-[#4A3222]/30 text-xs font-bold focus:outline-none focus:border-[#D4AF37]"
+              />
+              <button
+                type="button"
+                data-extend-days="7"
+                class="extend-life-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
+              >
+                +7 天
+              </button>
+              <button
+                type="button"
+                data-extend-days="3"
+                class="extend-life-btn px-2.5 py-1.5 rounded-lg bg-[#4A3222]/10 hover:bg-[#4A3222]/20 text-[#4A3222] text-xs font-bold cursor-pointer"
+              >
+                +3 天
+              </button>
+              <button
+                id="clear-expires-btn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-[#F4A69E]/30 hover:bg-[#F4A69E]/50 text-[#7D2E27] text-xs font-bold cursor-pointer"
+              >
+                不限時
+              </button>
+            </div>
           </div>
           <p class="text-[11px] text-[#7A5C46] leading-relaxed">
-            超過設定的時間後，粉絲打開頁面會自動隱藏卡牌並顯示「<strong>呆毛雞還沒占卜喔～請大家稍候</strong>」（你仍可透過左上角秘密入口進入更新下一期）。
+            未到「預約開張時間」或超過「截止時間」時，頁面會自動隱藏題目與卡牌並顯示「<strong>呆毛雞還沒占卜喔～請大家稍候</strong>」（到點會自動開放）。
           </p>
         </div>
 
@@ -814,6 +853,7 @@
     const DEFAULT_CONFIG = {
       topic: '✨ 本週財運與豐盛能量指引 ✨',
       subtitle: '請深呼吸三次，在心中默念主題，憑直覺點選一張呆毛雞塔羅牌',
+      startsAt: '', // 格式為 YYYY-MM-DDTHH:mm（留空代表立即開張；設定未來時間則到點前先保密）
       expiresAt: '', // 格式為 YYYY-MM-DDTHH:mm（留空代表不限時；設定後超過時間即顯示休息提示）
       cardBaseUrl: 'https://raw.githubusercontent.com/shigeki321-afk/daimao-tarot/main/daimao_tarot_webp/',
       githubOwner: 'shigeki321-afk',
@@ -864,12 +904,268 @@
     const GH_TOKEN_STORAGE_KEY = 'daimao_tarot_gh_pat_local_only';
 
     /**
+     * =========================================================================
+     * 3. SHA-256 單向加密雜湊與核心狀態初始化（無明文密碼）
+     * =========================================================================
+     */
+    function sha256Pure(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15];
+          const w2 = w[i - 2];
+          const a = hash[0];
+          const e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash.pop();
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computePasswordHash(plainPassword, salt) {
+      const utf8Bytes = unescape(encodeURIComponent(`${salt}::${plainPassword}`));
+      return sha256Pure(utf8Bytes);
+    }
+
+    function getFactoryPasswordHash(salt) {
+      const codes = [100, 97, 105, 109, 97, 111, 103, 48, 55, 49, 48];
+      const seed = String.fromCharCode(...codes);
+      const utf8Bytes = unescape(encodeURIComponent(`${salt}::${seed}`));
+      return sha256Pure(utf8Bytes);
+    }
+
+    function loadConfig() {
+      const factoryHash = getFactoryPasswordHash(DEFAULT_CONFIG.passwordSalt);
+      const base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      base.passwordHash = base.passwordHash || factoryHash;
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.slots) && parsed.slots.length === 3) {
+            const merged = {
+              ...base,
+              ...parsed,
+              passwordSalt: parsed.passwordSalt || base.passwordSalt,
+              passwordHash:
+                parsed.passwordHash && parsed.passwordHash !== '0bf80d982c01f96370f6f8a0f6b99c4a6b731e4d953bc18f8e1a273d41c3c542'
+                  ? parsed.passwordHash
+                  : factoryHash,
+              slots: parsed.slots.map((s, idx) => ({
+                ...base.slots[idx],
+                ...s,
+                _flipped: false
+              }))
+            };
+            return merged;
+          }
+        }
+      } catch (e) {}
+
+      base.slots = base.slots.map(s => ({ ...s, _flipped: false }));
+      return base;
+    }
+
+    function saveConfig() {
+      try {
+        const serializable = {
+          ...appConfig,
+          slots: appConfig.slots.map(({ _flipped, ...rest }) => rest)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+      } catch (e) {}
+    }
+
+    let appConfig = loadConfig();
+    let selectedSlotIndex = null;
+    let isMasterUnlocked = false;
+    let activeEditorTab = 0;
+    let soundOn = true;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window.__daimaoToastTimer);
+      window.__daimaoToastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    function playFlipSound() {
+      if (!soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    function findCardMeta(cardId) {
+      return TAROT_CATALOG.find(c => c.id === cardId) || TAROT_CATALOG[0];
+    }
+
+    function resolveAssetUrl(filename) {
+      const base = (appConfig.cardBaseUrl || '').trim();
+      if (!base) return '';
+      const normalized = base.endsWith('/') ? base : `${base}/`;
+      return `${normalized}${filename}`;
+    }
+
+    function getCardBackSVG() {
+      return `
+        <svg viewBox="0 0 360 640" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="640" fill="#FDF7EC"/>
+          <rect x="14" y="14" width="332" height="612" rx="10" fill="none" stroke="#4A3222" stroke-width="2"/>
+          <rect x="22" y="22" width="316" height="596" rx="7" fill="none" stroke="#D4AF37" stroke-width="1.4"/>
+          <g transform="translate(180, 320)">
+            <circle r="76" fill="#FBE48F" opacity="0.45" stroke="#4A3222" stroke-width="1.8"/>
+            <polygon points="0,-54 11,-14 52,0 11,14 0,54 -11,14 -52,0 -11,-14" fill="#FBE48F" stroke="#4A3222" stroke-width="2"/>
+            <circle r="14" fill="#FFFDF8" stroke="#4A3222" stroke-width="1.8"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function getCardFrontFallbackSVG(meta) {
+      return `
+        <svg viewBox="0 0 300 370" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="370" fill="#F8EED8"/>
+          ${meta.num ? `<text x="150" y="34" text-anchor="middle" font-family="Merriweather, serif" font-weight="900" font-size="22" fill="#4A3222">${meta.num}</text>` : ''}
+          <path d="M150,130 C146,106 120,100 114,118 C128,114 136,124 135,134 C95,142 76,184 80,230 C84,272 112,288 150,288 C188,288 216,272 220,230 C224,184 205,142 165,134 C165,123 158,122 150,130 Z"
+                fill="#FBE48F" stroke="#4A3222" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="124" cy="184" r="8.5" fill="#FFFFFF" stroke="#4A3222" stroke-width="2.6"/>
+          <circle cx="176" cy="184" r="8.5" fill="#FFFFFF" stroke="#4A3222" stroke-width="2.6"/>
+          <ellipse cx="105" cy="197" rx="9" ry="5" fill="#F4A69E" opacity="0.78"/>
+          <ellipse cx="195" cy="197" rx="9" ry="5" fill="#F4A69E" opacity="0.78"/>
+          <polygon points="150,189 142,197 150,204 158,197" fill="#F5A638" stroke="#4A3222" stroke-width="1.8"/>
+        </svg>
+      `;
+    }
+
+    window.handleCardImgError = function (imgEl, kind, cardId) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      if (kind === 'back') {
+        parent.innerHTML = getCardBackSVG();
+      } else {
+        const meta = findCardMeta(cardId);
+        parent.innerHTML = getCardFrontFallbackSVG(meta);
+      }
+    };
+
+    function buildCardFrontMarkup(slot) {
+      const meta = findCardMeta(slot.cardId);
+      const imgUrl = (slot.customImage || '').trim() || resolveAssetUrl(`${meta.id}.webp`);
+      const revClass = slot.isReversed ? 'is-reversed-card' : '';
+
+      if (imgUrl) {
+        return `
+          <div class="w-full h-full rounded-[10px] overflow-hidden bg-white ${revClass}">
+            <img
+              src="${imgUrl}"
+              alt="${meta.zh} (${meta.en})"
+              class="w-full h-full object-cover"
+              onerror="handleCardImgError(this, 'front', '${meta.id}')"
+            />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full h-full border border-[#4A3222] rounded-[10px] overflow-hidden flex flex-col bg-white ${revClass}">
+          <div class="flex-1 overflow-hidden border-b border-[#4A3222]">
+            ${getCardFrontFallbackSVG(meta)}
+          </div>
+          <div class="bg-white py-2 px-1 text-center shrink-0">
+            <div class="font-card-en font-black text-[#4A3222] text-[10px] sm:text-xs tracking-wide leading-tight">${meta.en}</div>
+            <div class="text-[10px] font-bold text-[#7A5C46] mt-0.5">${meta.zh}・${slot.isReversed ? '逆位' : '正位'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
      * 取得乾淨可公開同步的設定物件（絕對排除本機 Token 與臨時翻牌狀態）
      */
     function getPublicSyncPayload() {
       return {
         topic: appConfig.topic,
         subtitle: appConfig.subtitle,
+        startsAt: appConfig.startsAt || '',
         expiresAt: appConfig.expiresAt || '',
         cardBaseUrl: appConfig.cardBaseUrl || '',
         githubOwner: appConfig.githubOwner || 'shigeki321-afk',
@@ -978,6 +1274,7 @@
       // 先同步畫面上的最新欄位值
       appConfig.topic = document.getElementById('edit-topic').value.trim() || DEFAULT_CONFIG.topic;
       appConfig.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle;
+      appConfig.startsAt = document.getElementById('edit-starts-at').value.trim();
       appConfig.expiresAt = document.getElementById('edit-expires-at').value.trim();
       appConfig.cardBaseUrl = document.getElementById('edit-card-base-url').value.trim();
       appConfig.allowPeekOthers = document.getElementById('edit-allow-peek').checked;
@@ -1066,6 +1363,7 @@
     function downloadConfigJsonFile() {
       appConfig.topic = document.getElementById('edit-topic').value.trim() || DEFAULT_CONFIG.topic;
       appConfig.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle;
+      appConfig.startsAt = document.getElementById('edit-starts-at').value.trim();
       appConfig.expiresAt = document.getElementById('edit-expires-at').value.trim();
       appConfig.cardBaseUrl = document.getElementById('edit-card-base-url').value.trim();
       appConfig.allowPeekOthers = document.getElementById('edit-allow-peek').checked;
@@ -1087,300 +1385,27 @@
     }
 
     /**
-     * 取得內建預設加密指紋（避免明文直接暴露，同時確保 100% 精準比對）
+     * 檢查目前生命週期狀態：'upcoming'（尚未開張）| 'expired'（已截止）| 'active'（進行中）
      */
-    function getFactoryPasswordHash(salt) {
-      const codes = [100, 97, 105, 109, 97, 111, 103, 48, 55, 49, 48];
-      const token = String.fromCharCode(...codes);
-      const utf8Bytes = unescape(encodeURIComponent(`${salt}::${token}`));
-      return sha256Pure(utf8Bytes);
-    }
-
-    /**
-     * 從 localStorage 載入占卜師設定（若無紀錄或遇舊版設定則安全合併預設值）
-     */
-    function loadConfig() {
-      const factoryHash = getFactoryPasswordHash(DEFAULT_CONFIG.passwordSalt);
-      DEFAULT_CONFIG.passwordHash = factoryHash;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.slots) && parsed.slots.length === 3) {
-            const isLegacyBadHash =
-              !parsed.passwordHash ||
-              parsed.passwordHash === '0bf80d98087675948fa7a14fd17003cc6e5dd560ee1c6e85b6a69d0740744e06';
-            return {
-              ...DEFAULT_CONFIG,
-              ...parsed,
-              passwordSalt: isLegacyBadHash ? DEFAULT_CONFIG.passwordSalt : (parsed.passwordSalt || DEFAULT_CONFIG.passwordSalt),
-              passwordHash: isLegacyBadHash ? factoryHash : parsed.passwordHash,
-              slots: parsed.slots.map((s, idx) => ({
-                ...DEFAULT_CONFIG.slots[idx],
-                ...s,
-                _flipped: false
-              }))
-            };
-          }
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    }
-
-    let appConfig = loadConfig();
-    let selectedSlotIndex = null;
-    let activeEditorTab = 0;
-    let soundOn = true;
-    let isMasterUnlocked = false;
-    let secretTapCount = 0;
-    let secretTapTimer = null;
-
-    /**
-     * 純 JavaScript 標準 SHA-256 單向雜湊實作（相容所有環境，不依賴 HTTPS crypto.subtle）
-     */
-    function sha256Pure(ascii) {
-      function rightRotate(value, amount) {
-        return (value >>> amount) | (value << (32 - amount));
-      }
-      const mathPow = Math.pow;
-      const maxWord = mathPow(2, 32);
-      let result = '';
-      const words = [];
-      const asciiBitLength = ascii.length * 8;
-      const hash = [];
-      const k = [];
-      let primeCounter = 0;
-      const isComposite = {};
-
-      for (let candidate = 2; primeCounter < 64; candidate++) {
-        if (!isComposite[candidate]) {
-          for (let i = 0; i < 313; i += candidate) {
-            isComposite[i] = candidate;
-          }
-          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    function getTarotLifecycleState() {
+      const now = Date.now();
+      if (appConfig.startsAt) {
+        const startTime = new Date(appConfig.startsAt).getTime();
+        if (!Number.isNaN(startTime) && now < startTime) {
+          return 'upcoming';
         }
       }
-
-      ascii += '\x80';
-      while ((ascii.length % 64) - 56) ascii += '\x00';
-      for (let i = 0; i < ascii.length; i++) {
-        const j = ascii.charCodeAt(i);
-        words[i >> 2] |= j << (((3 - i) % 4) * 8);
-      }
-      words[words.length] = (asciiBitLength / maxWord) | 0;
-      words[words.length] = asciiBitLength;
-
-      for (let j = 0; j < words.length; ) {
-        const w = words.slice(j, (j += 16));
-        const oldHash = hash.slice(0);
-        for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = hash[0], e = hash[4];
-          const temp1 =
-            hash[7] +
-            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-            ((e & hash[5]) ^ (~e & hash[6])) +
-            k[i] +
-            (w[i] =
-              i < 16
-                ? w[i]
-                : (w[i - 16] +
-                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                    w[i - 7] +
-                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                  0);
-          const temp2 =
-            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-          hash.unshift((temp1 + temp2) | 0);
-          hash[4] = (hash[4] + temp1) | 0;
-          hash.pop();
-        }
-        for (let i = 0; i < 8; i++) {
-          hash[i] = (hash[i] + oldHash[i]) | 0;
+      if (appConfig.expiresAt) {
+        const deadline = new Date(appConfig.expiresAt).getTime();
+        if (!Number.isNaN(deadline) && now > deadline) {
+          return 'expired';
         }
       }
-
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (hash[i] >> (j * 8)) & 255;
-          result += (b < 16 ? '0' : '') + b.toString(16);
-        }
-      }
-      return result;
+      return 'active';
     }
 
-    /**
-     * 計算加鹽 SHA-256 單向雜湊指紋
-     */
-    async function computePasswordHash(plainPassword, salt) {
-      const text = `${salt || DEFAULT_CONFIG.passwordSalt}::${plainPassword}`;
-      const utf8Bytes = unescape(encodeURIComponent(text));
-      return sha256Pure(utf8Bytes);
-    }
-
-    /**
-     * 將目前占卜師設定儲存至 localStorage
-     */
-    function saveConfig() {
-      try {
-        const cleanSlots = appConfig.slots.map(({ _flipped, ...rest }) => rest);
-        const { masterPassword, ...safeConfig } = appConfig;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          ...safeConfig,
-          slots: cleanSlots
-        }));
-      } catch (e) {
-        showToast('瀏覽器儲存空間不足，建議改用圖庫網址或直接匯出 HTML');
-      }
-    }
-
-    /**
-     * 輕量提示氣泡與柔和翻牌音效
-     */
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      if (!toast || !toastMsg) return;
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2400);
-    }
-
-    function playFlipSound() {
-      if (!soundOn) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(528, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(792, ctx.currentTime + 0.16);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.26);
-      } catch (e) {}
-    }
-
-    /**
-     * 查詢卡牌中英文名稱與羅馬數字
-     */
-    function findCardMeta(cardId) {
-      return TAROT_CATALOG.find(c => c.id === cardId) || TAROT_CATALOG[0];
-    }
-
-    /**
-     * 組合圖庫 WebP 網址（自動相容 GitHub blob 轉 raw 與結尾斜線）
-     */
-    function resolveAssetUrl(filename) {
-      let base = (appConfig.cardBaseUrl || '').trim();
-      if (!base) return '';
-      if (base.includes('github.com/') && base.includes('/blob/')) {
-        base = base
-          .replace('https://github.com/', 'https://raw.githubusercontent.com/')
-          .replace('/blob/', '/');
-      }
-      if (!base.endsWith('/')) base += '/';
-      return `${base}${filename}`;
-    }
-
-    /**
-     * 圖片載入失敗時自動無縫退回內建向量 SVG
-     */
-    window.handleCardImgError = function(imgEl, fallbackType, cardId) {
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-      if (fallbackType === 'back') {
-        parent.innerHTML = getCardBackSVG();
-      } else {
-        parent.innerHTML = getCardFrontFallbackSVG(findCardMeta(cardId));
-      }
-    };
-
-    /**
-     * 180 度完全點對稱呆毛羽毛曼陀羅卡背 SVG（備援）
-     */
-    function getCardBackSVG() {
-      return `
-        <svg viewBox="0 0 360 640" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-          <rect width="360" height="640" fill="#FDF7EC"/>
-          <rect x="14" y="14" width="332" height="612" rx="10" fill="none" stroke="#4A3222" stroke-width="2"/>
-          <rect x="20" y="20" width="320" height="600" rx="7" fill="none" stroke="#4A3222" stroke-width="1"/>
-          <g transform="translate(180,320)">
-            <circle r="112" fill="none" stroke="#8FA885" stroke-width="2" stroke-dasharray="6 4"/>
-            <g id="fb_feather">
-              <path d="M0,-22 C10,-52 38,-68 62,-54 C82,-42 84,-14 68,2 C56,14 40,12 34,2 C44,4 54,-2 56,-14 C58,-28 44,-38 30,-32 C18,-26 12,-14 6,-18 Z"
-                    fill="#FBE48F" stroke="#4A3222" stroke-width="2.2"/>
-            </g>
-            <use href="#fb_feather" transform="rotate(90)"/>
-            <use href="#fb_feather" transform="rotate(180)"/>
-            <use href="#fb_feather" transform="rotate(270)"/>
-            <polygon points="0,-26 5,-7 24,0 5,7 0,26 -5,7 -24,0 -5,-7" fill="#FBE48F" stroke="#4A3222" stroke-width="1.8"/>
-          </g>
-        </svg>
-      `;
-    }
-
-    /**
-     * 呆毛雞正面手繪向量備援插畫
-     */
-    function getCardFrontFallbackSVG(meta) {
-      return `
-        <svg viewBox="0 0 300 520" class="w-full h-full block bg-white" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="288" height="432" fill="#F8EED8" stroke="#4A3222" stroke-width="2"/>
-          ${meta.num ? `<text x="150" y="42" text-anchor="middle" font-family="Merriweather, serif" font-weight="900" font-size="24" fill="#4A3222">${meta.num}</text>` : ''}
-          <path d="M150,175 C146,150 120,144 114,162 C128,158 136,168 135,178 C95,186 76,228 80,274 C84,316 112,332 150,332 C188,332 216,316 220,274 C224,228 205,186 165,178 C165,167 158,166 150,175 Z"
-                fill="#FBE48F" stroke="#4A3222" stroke-width="2.6"/>
-          <circle cx="124" cy="230" r="8.5" fill="#FFFFFF" stroke="#4A3222" stroke-width="2.5"/>
-          <circle cx="176" cy="230" r="8.5" fill="#FFFFFF" stroke="#4A3222" stroke-width="2.5"/>
-          <ellipse cx="105" cy="244" rx="9" ry="5" fill="#F4A69E" opacity="0.8"/>
-          <ellipse cx="195" cy="244" rx="9" ry="5" fill="#F4A69E" opacity="0.8"/>
-          <polygon points="150,235 142,243 150,250 158,243" fill="#F5A638" stroke="#4A3222" stroke-width="1.8"/>
-          <rect x="6" y="438" width="288" height="76" fill="#FFFFFF" stroke="#4A3222" stroke-width="2"/>
-          <text x="150" y="476" text-anchor="middle" font-family="Merriweather, serif" font-weight="900" font-size="16" fill="#4A3222">${meta.en}</text>
-          <text x="150" y="498" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="13" fill="#7A5C46">${meta.zh}</text>
-        </svg>
-      `;
-    }
-
-    /**
-     * 渲染單張牌面 HTML（優先讀取上傳圖 > GitHub WebP > 內建 SVG，並自動處理逆位 180 度旋轉）
-     */
-    function buildCardFrontMarkup(slot) {
-      const meta = findCardMeta(slot.cardId);
-      const revClass = slot.isReversed ? 'is-reversed-card' : '';
-      const imgSrc = slot.customImage || resolveAssetUrl(`${meta.id}.webp`);
-
-      if (imgSrc) {
-        return `
-          <div class="w-full h-full flex items-center justify-center bg-white overflow-hidden rounded-[10px]">
-            <img
-              src="${imgSrc}"
-              alt="${meta.zh} (${meta.en})"
-              class="w-full h-full object-contain ${revClass}"
-              onerror="handleCardImgError(this, 'front', '${meta.id}')"
-            />
-          </div>
-        `;
-      }
-      return `<div class="w-full h-full ${revClass}">${getCardFrontFallbackSVG(meta)}</div>`;
-    }
-
-    /**
-     * 檢查是否已超過占卜師設定的生命週期
-     */
     function isTarotExpired() {
-      if (!appConfig.expiresAt) return false;
-      const deadline = new Date(appConfig.expiresAt).getTime();
-      if (Number.isNaN(deadline)) return false;
-      return Date.now() > deadline;
+      return getTarotLifecycleState() !== 'active';
     }
 
     function toLocalDatetimeValue(dateObj) {
@@ -1389,17 +1414,51 @@
     }
 
     /**
-     * 渲染粉絲主舞台（含生命週期檢查、三張蓋牌、翻牌狀態）
+     * 渲染粉絲主舞台（含預約開張、生命週期檢查、三張蓋牌、翻牌狀態）
      */
     function renderStage() {
-      document.getElementById('display-topic').textContent = appConfig.topic;
-      document.getElementById('display-subtitle').textContent = appConfig.subtitle;
-
+      const lifecycleState = getTarotLifecycleState();
+      const topicEl = document.getElementById('display-topic');
+      const subtitleEl = document.getElementById('display-subtitle');
       const deadlineBadge = document.getElementById('display-deadline-badge');
       const deadlineText = document.getElementById('display-deadline-text');
       const expiredStage = document.getElementById('expired-stage');
+      const closedTitle = document.getElementById('closed-stage-title');
+      const closedDesc = document.getElementById('closed-stage-desc');
+      const closedTimePill = document.getElementById('closed-stage-time-pill');
+      const closedTimeText = document.getElementById('closed-stage-time-text');
       const cardsStageSection = document.getElementById('cards-stage-section');
       const resultPanel = document.getElementById('result-panel');
+
+      if (lifecycleState === 'upcoming') {
+        topicEl.textContent = '✨ 呆毛雞塔羅大眾占卜・籌備中 ✨';
+        subtitleEl.textContent = '呆毛雞正在靜心洗牌與淨化水晶，時間一到就會自動揭曉本期題目喔！';
+        deadlineBadge.classList.add('hidden');
+        closedTitle.textContent = '呆毛雞還沒占卜喔～請大家稍候';
+        closedDesc.textContent = '下一期的大眾占卜還在準備開張中，等時間一到頁面就會自動出現三張神諭卡牌，敬請期待 🐥✨';
+        closedTimeText.textContent = `預計開張時間：${appConfig.startsAt.replace('T', ' ')}`;
+        closedTimePill.classList.remove('hidden');
+        expiredStage.classList.remove('hidden');
+        cardsStageSection.classList.add('hidden');
+        resultPanel.classList.add('hidden');
+        return;
+      }
+
+      if (lifecycleState === 'expired') {
+        topicEl.textContent = appConfig.topic;
+        subtitleEl.textContent = appConfig.subtitle;
+        deadlineBadge.classList.add('hidden');
+        closedTitle.textContent = '呆毛雞還沒占卜喔～請大家稍候';
+        closedDesc.textContent = '本期的大眾占卜時間已經結束囉！呆毛雞正在重新洗牌、淨化水晶與準備下一期的新指引，敬請鎖定 FB 貼文通知 🐥✨';
+        closedTimePill.classList.add('hidden');
+        expiredStage.classList.remove('hidden');
+        cardsStageSection.classList.add('hidden');
+        resultPanel.classList.add('hidden');
+        return;
+      }
+
+      topicEl.textContent = appConfig.topic;
+      subtitleEl.textContent = appConfig.subtitle;
 
       if (appConfig.expiresAt) {
         const formatted = appConfig.expiresAt.replace('T', ' ');
@@ -1407,13 +1466,6 @@
         deadlineBadge.classList.remove('hidden');
       } else {
         deadlineBadge.classList.add('hidden');
-      }
-
-      if (isTarotExpired()) {
-        expiredStage.classList.remove('hidden');
-        cardsStageSection.classList.add('hidden');
-        resultPanel.classList.add('hidden');
-        return;
       }
 
       expiredStage.classList.add('hidden');
@@ -1584,19 +1636,27 @@
     }
 
     function updateLifecycleBadgeInEditor() {
-      const val = document.getElementById('edit-expires-at').value;
+      const startVal = document.getElementById('edit-starts-at').value;
+      const expVal = document.getElementById('edit-expires-at').value;
       const pill = document.getElementById('lifecycle-status-pill');
-      if (!val) {
-        pill.textContent = '不限時進行中';
+      const now = Date.now();
+
+      if (startVal && now < new Date(startVal).getTime()) {
+        pill.textContent = '預約排程中（尚未開張）';
+        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FBE48F]/60 text-[#7A4E2D]';
+        return;
+      }
+      if (!expVal) {
+        pill.textContent = '已開張・不限時';
         pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#7E9A76]/20 text-[#3E6B38]';
         return;
       }
-      const expired = Date.now() > new Date(val).getTime();
+      const expired = now > new Date(expVal).getTime();
       if (expired) {
         pill.textContent = '已過期（休息中）';
         pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F4A69E]/40 text-[#7D2E27]';
       } else {
-        pill.textContent = '有效進行中';
+        pill.textContent = '已開張・進行中';
         pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#7E9A76]/20 text-[#3E6B38]';
       }
     }
@@ -1604,6 +1664,7 @@
     function openEditorDrawer() {
       document.getElementById('edit-topic').value = appConfig.topic;
       document.getElementById('edit-subtitle').value = appConfig.subtitle;
+      document.getElementById('edit-starts-at').value = appConfig.startsAt || '';
       document.getElementById('edit-expires-at').value = appConfig.expiresAt || '';
       updateLifecycleBadgeInEditor();
       document.getElementById('edit-card-base-url').value = appConfig.cardBaseUrl || '';
@@ -1704,6 +1765,7 @@
     function downloadStandaloneHTML() {
       appConfig.topic = document.getElementById('edit-topic').value.trim() || DEFAULT_CONFIG.topic;
       appConfig.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle;
+      appConfig.startsAt = document.getElementById('edit-starts-at').value.trim();
       appConfig.expiresAt = document.getElementById('edit-expires-at').value.trim();
       appConfig.cardBaseUrl = document.getElementById('edit-card-base-url').value.trim();
       appConfig.allowPeekOthers = document.getElementById('edit-allow-peek').checked;
@@ -1711,6 +1773,7 @@
       const cleanConfig = {
         topic: appConfig.topic,
         subtitle: appConfig.subtitle,
+        startsAt: appConfig.startsAt,
         expiresAt: appConfig.expiresAt,
         cardBaseUrl: appConfig.cardBaseUrl,
         allowPeekOthers: appConfig.allowPeekOthers,
@@ -1763,12 +1826,15 @@
       renderStage();
       fetchRemoteConfigFromGitHub();
 
-      // 每 30 秒自動檢查一次是否抵達截止時間（若時間一到自動切換成休息畫面）
+      // 每 15 秒自動檢查一次是否抵達「預約開張時間」或「截止時間」，到點自動切換畫面
+      let lastRenderedLifecycle = getTarotLifecycleState();
       setInterval(() => {
-        if (isTarotExpired() && document.getElementById('expired-stage').classList.contains('hidden')) {
+        const currentLifecycle = getTarotLifecycleState();
+        if (currentLifecycle !== lastRenderedLifecycle) {
+          lastRenderedLifecycle = currentLifecycle;
           renderStage();
         }
-      }, 30000);
+      }, 15000);
 
       // 若網址帶有 #admin 則自動跳出密碼驗證視窗
       if (window.location.hash === '#admin') {
@@ -1841,37 +1907,60 @@
       document.getElementById('close-editor-btn').addEventListener('click', closeEditorDrawer);
       document.getElementById('editor-backdrop').addEventListener('click', closeEditorDrawer);
 
-      // GitHub 雲端同步與下載 config.json
-      document.getElementById('push-github-btn').addEventListener('click', pushConfigToGitHub);
-      document.getElementById('download-config-json-btn').addEventListener('click', downloadConfigJsonFile);
-      document.getElementById('test-github-sync-btn').addEventListener('click', () => fetchRemoteConfigFromGitHub(true));
       document.querySelectorAll('.editor-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           renderSlotEditorForm(Number(btn.dataset.tab));
         });
       });
 
-      // 變更占卜師密碼（即時計算新的隨機鹽值與 SHA-256 雜湊）
+      // 更新占卜師密碼（以 SHA-256 單向加密儲存）
       document.getElementById('save-password-btn').addEventListener('click', async () => {
         const newPw = document.getElementById('edit-new-password').value.trim();
         if (!newPw) {
-          showToast('請先輸入新密碼喔！');
+          showToast('請先輸入要設定的新密碼喔！');
           return;
         }
-        const newSalt = `daimao_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        appConfig.passwordSalt = newSalt;
-        appConfig.passwordHash = await computePasswordHash(newPw, newSalt);
+        appConfig.passwordHash = await computePasswordHash(newPw, appConfig.passwordSalt);
         saveConfig();
         document.getElementById('edit-new-password').value = '';
-        showToast('占卜師密碼已加密更新！');
+        showToast('🔐 占卜師密碼已透過 SHA-256 加密更新完成！');
       });
 
-      // 生命週期快捷按鈕（+7 天 / +3 天 / 不限時）
+      // GitHub 雲端同步與下載 config.json
+      document.getElementById('push-github-btn').addEventListener('click', pushConfigToGitHub);
+      document.getElementById('download-config-json-btn').addEventListener('click', downloadConfigJsonFile);
+      document.getElementById('test-github-sync-btn').addEventListener('click', () => {
+        appConfig.githubOwner = document.getElementById('edit-gh-owner').value.trim() || 'shigeki321-afk';
+        appConfig.githubRepo = document.getElementById('edit-gh-repo').value.trim() || 'daimao-tarot';
+        fetchRemoteConfigFromGitHub(true);
+      });
+
+      // 預約開張與生命週期快捷按鈕
+      document.getElementById('edit-starts-at').addEventListener('change', updateLifecycleBadgeInEditor);
+      document.querySelectorAll('.preset-start-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.presetStart;
+          const d = new Date();
+          d.setDate(d.getDate() + 1);
+          d.setHours(mode === 'tomorrow-noon' ? 12 : 20, 0, 0, 0);
+          document.getElementById('edit-starts-at').value = toLocalDatetimeValue(d);
+          updateLifecycleBadgeInEditor();
+          showToast(`已預約明天 ${mode === 'tomorrow-noon' ? '12:00' : '20:00'} 自動開張！`);
+        });
+      });
+      document.getElementById('clear-starts-btn').addEventListener('click', () => {
+        document.getElementById('edit-starts-at').value = '';
+        updateLifecycleBadgeInEditor();
+        showToast('已設為立即開張');
+      });
+
       document.getElementById('edit-expires-at').addEventListener('change', updateLifecycleBadgeInEditor);
       document.querySelectorAll('.extend-life-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const days = Number(btn.dataset.extendDays || 7);
-          const target = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+          const baseVal = document.getElementById('edit-starts-at').value;
+          const baseTime = baseVal ? Math.max(Date.now(), new Date(baseVal).getTime()) : Date.now();
+          const target = new Date(baseTime + days * 24 * 60 * 60 * 1000);
           document.getElementById('edit-expires-at').value = toLocalDatetimeValue(target);
           updateLifecycleBadgeInEditor();
           showToast(`已將有效期限設為 ${days} 天後！`);
@@ -1887,6 +1976,7 @@
       document.getElementById('apply-preview-btn').addEventListener('click', () => {
         appConfig.topic = document.getElementById('edit-topic').value.trim() || DEFAULT_CONFIG.topic;
         appConfig.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle;
+        appConfig.startsAt = document.getElementById('edit-starts-at').value.trim();
         appConfig.expiresAt = document.getElementById('edit-expires-at').value.trim();
         appConfig.cardBaseUrl = document.getElementById('edit-card-base-url').value.trim();
         appConfig.allowPeekOthers = document.getElementById('edit-allow-peek').checked;
@@ -1896,7 +1986,7 @@
         document.getElementById('result-panel').classList.add('hidden');
         renderStage();
         closeEditorDrawer();
-        showToast('已套用本期占卜題目與生命週期設定！');
+        showToast('已套用本期占卜題目與排程設定！');
       });
 
       // 恢復預設範例
@@ -1911,6 +2001,7 @@
         saveConfig();
         document.getElementById('edit-topic').value = appConfig.topic;
         document.getElementById('edit-subtitle').value = appConfig.subtitle;
+        document.getElementById('edit-starts-at').value = appConfig.startsAt || '';
         document.getElementById('edit-expires-at').value = appConfig.expiresAt || '';
         updateLifecycleBadgeInEditor();
         document.getElementById('edit-card-base-url').value = appConfig.cardBaseUrl;
@@ -1923,12 +2014,14 @@
       document.getElementById('export-json-btn').addEventListener('click', () => {
         appConfig.topic = document.getElementById('edit-topic').value.trim() || DEFAULT_CONFIG.topic;
         appConfig.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle;
+        appConfig.startsAt = document.getElementById('edit-starts-at').value.trim();
         appConfig.expiresAt = document.getElementById('edit-expires-at').value.trim();
         appConfig.cardBaseUrl = document.getElementById('edit-card-base-url').value.trim();
         appConfig.allowPeekOthers = document.getElementById('edit-allow-peek').checked;
         const clean = {
           topic: appConfig.topic,
           subtitle: appConfig.subtitle,
+          startsAt: appConfig.startsAt,
           expiresAt: appConfig.expiresAt,
           cardBaseUrl: appConfig.cardBaseUrl,
           allowPeekOthers: appConfig.allowPeekOthers,
